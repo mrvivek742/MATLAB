@@ -1,0 +1,47 @@
+% Forward Kinematics for a 2-Link Planar Robot Manipulator
+clear; clc; close all;
+
+% 1. Robot Parameters (Link lengths in meters)
+l1 = 1.0; 
+l2 = 0.8;
+
+% 2. Input Joint Angles (in degrees, converted to radians)
+theta1_deg = 30; 
+theta2_deg = 45;
+
+theta1 = deg2rad(theta1_deg);
+theta2 = deg2rad(theta2_deg);
+
+% 3. Forward Kinematics Equations (from Module 1 of README)
+% Base position
+x0 = 0; 
+y0 = 0;
+
+% Joint 2 position (end of Link 1)
+x1 = l1 * cos(theta1);
+y1 = l1 * sin(theta1);
+
+% End-Effector position (end of Link 2)
+x2 = x1 + l2 * cos(theta1 + theta2);
+y2 = y1 + l2 * sin(theta1 + theta2);
+
+% Display Results
+fprintf('Joint 2 Position: (%.4f, %.4f)\n', x1, y1);
+fprintf('End-Effector Position (X, Y): (%.4f, %.4f)\n', x2, y2);
+
+% 4. Robot Visualization
+figure;
+plot([x0, x1, x2], [y0, y1, y2], '-o', 'LineWidth', 3, 'MarkerSize', 8, 'MarkerFaceColor', 'r');
+hold on;
+plot(x2, y2, 'bo', 'MarkerSize', 10, 'MarkerFaceColor', 'b'); % End-effector
+
+grid on;
+axis equal;
+max_reach = l1 + l2 + 0.2;
+xlim([-max_reach, max_reach]);
+ylim([-max_reach, max_reach]);
+
+xlabel('X Position (m)');
+ylabel('Y Position (m)');
+title(sprintf('2-Link Planar Robot FK (\\theta_1 = %d°, \\theta_2 = %d°)', theta1_deg, theta2_deg));
+legend('Links & Joints', 'End-Effector', 'Location', 'best');
